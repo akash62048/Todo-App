@@ -21,7 +21,9 @@ function App() {
     
   }
   let deleteTodo = (id) =>{
-    console.log(id)
+    //console.log(id)
+   setTodos((preValue) => todos.filter((preValue) => preValue.id != id));
+ 
   }
   
 
