@@ -10,7 +10,7 @@ function App() {
    if (newTodo.trim() === "") return; // Prevent adding empty tasks
    
    setTodos((preTodos) => {
-    return [...preTodos , {task:newTodo , id:uuidv4()}]
+    return [...preTodos , {task:newTodo , id:uuidv4(), isDone:false}]
     });
    setNewTodo("");
   };
@@ -25,6 +25,24 @@ function App() {
    setTodos((preValue) => todos.filter((preValue) => preValue.id != id));
  
   }
+  let markAsDone = (id) =>{
+    setTodos((preValue) => 
+      preValue.map((todo) =>{
+        if(todo.id == id){
+          return { 
+           ...todo,
+           isDone:true,
+          
+          //  task: todo.task.toUpperCase()
+          
+        };
+      }else{
+          return todo;
+        }
+      })
+    );
+    }; 
+   
   
 
   return (
@@ -40,9 +58,10 @@ function App() {
           todos.map((todo) => (
             <li
              key={todo.id}>
-             <span>{todo.task} </span>
+             <span style={todo.isDone ?{textDecorationLine: "line-through"}  : {}}>{todo.task} </span>
              &nbsp;  &nbsp;  &nbsp;
              <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+              <button onClick={() => markAsDone(todo.id)}>Mark as done</button>
             </li>
 
           ))
