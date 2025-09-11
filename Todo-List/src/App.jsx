@@ -9,7 +9,9 @@ function App() {
    // console.log("Add new task");
    if (newTodo.trim() === "") return; // Prevent adding empty tasks
    
-   setTodos([...todos , {task:newTodo , id:uuidv4()}]);
+   setTodos((preTodos) => {
+    return [...preTodos , {task:newTodo , id:uuidv4()}]
+    });
    setNewTodo("");
   };
 
@@ -17,6 +19,9 @@ function App() {
    // console.log(event.target.value);
     setNewTodo(event.target.value);
     
+  }
+  let deleteTodo = (id) =>{
+    console.log(id)
   }
   
 
@@ -31,7 +36,12 @@ function App() {
       <ul>
         {
           todos.map((todo) => (
-            <li key={todo.id}>{todo.task}</li>
+            <li
+             key={todo.id}>
+             <span>{todo.task} </span>
+             &nbsp;  &nbsp;  &nbsp;
+             <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+            </li>
 
           ))
         }
