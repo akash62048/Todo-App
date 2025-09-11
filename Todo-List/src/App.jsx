@@ -46,28 +46,33 @@ function App() {
   
 
   return (
-    <>
+     <div className="app-container">
+      <h1 className="title">Todo List</h1>
+       <div className="input-group">
       <input type="text"  placeholder="Add a task"  value= {newTodo} onChange={updateTodoValue} />
       <br />
-      <button onClick={addNewTask}>Add Task</button>
-      <br /><br /><br />
+      <button className="add-btn" onClick={addNewTask}>Add Task</button>
+      </div>
+     
       <hr />
       <h3>Task Todo</h3>
-      <ul>
+      <ul  className="todo-list" >
         {
           todos.map((todo) => (
             <li
-             key={todo.id}>
+             key={todo.id} className="todo-item" >
              <span style={todo.isDone ?{textDecorationLine: "line-through"}  : {}}>{todo.task} </span>
-             &nbsp;  &nbsp;  &nbsp;
-             <button onClick={() => deleteTodo(todo.id)}>Delete</button>
-              <button onClick={() => markAsDone(todo.id)}>Mark as done</button>
+
+             <div className="actions">
+             <button className="delete-btn" onClick={() => deleteTodo(todo.id)}>Delete</button>
+              <button className="done-btn" onClick={() => markAsDone(todo.id)}>Mark as done</button>
+              </div>
             </li>
 
           ))
         }
       </ul>
-    </>
+    </div>
   )
 }
 
