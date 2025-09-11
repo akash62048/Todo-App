@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { v4 as uuidv4 } from 'uuid';
 import './App.css'
 function App() {
   let[todos, setTodos] = useState([]);
@@ -6,7 +7,9 @@ function App() {
 
   let addNewTask= () =>{
    // console.log("Add new task");
-   setTodos([...todos , newTodo]);
+   if (newTodo.trim() === "") return; // Prevent adding empty tasks
+   
+   setTodos([...todos , {task:newTodo , id:uuidv4()}]);
    setNewTodo("");
   };
 
@@ -28,7 +31,7 @@ function App() {
       <ul>
         {
           todos.map((todo) => (
-            <li>{todo}</li>
+            <li key={todo.id}>{todo.task}</li>
 
           ))
         }
